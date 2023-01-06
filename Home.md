@@ -85,6 +85,84 @@ Note - Only last command before assertion is retried.
 The default timeout of retry is 4000ms.
 
 
+Cypress Network Testing Strategy
+1. Stub Responses
+2. Use Server Responses
+
+**Stub Responses**
+1. Can control every aspect of response(header/body/status)
+2. Extremely fast and reliable responses with no flakiness in tests
+
+**Use Server Responses**  
+1. True End to End tests that wait for a response from the server.
+2. Great for traditional server-side HTML rendering.
+3. Tests will be slower and unreliable(Needs go through all layer of the servers)
+
+Note - Network issues and connection failures are not in the control of the Cypress test.
+
+**Best Practice**
+1. Use stubbed response tests more often for speed, simplicity and reliability.
+2. Don't use stubbed responses for server-side rendering architecture.
+3. Avoid stubs for critical paths like login.
+
+
+**Cypress Intercept Command**
+cy.intercept() -> can statically define 
+1. body
+2. HTTP status code
+3. headers and other responses items
+
+Intercept command helps us spy and stubbing the backend with cy.intercept(), Can stub N/W response with data from fixture.
+We can declaratively wait for requests and responses using cy.wait().
+
+Example: 
+
+cy.intercept("/users/**");
+
+cy.intercept("GET","/users/**")
+
+cy.intercept({method:"GET",url:"/usrs/abc",hostname:"localhost"});
+
+Stubbing Response - 
+Example : 
+cy.intercept("/not-present"),{
+**statusCode : 404,**
+**body: "404 not found",**
+**headers: {**
+  **"x-found":"false"**
+**}**
+}
+
+Stubbing Fixtures : We can stubed network requests and have it respond instantly with fixture data.
+Example : 
+cy.intercept('GET','/activites/*',**{fixture: 'activities.json'}**)
+
+
+**Capture Video** - We can capture video of ran tests by Cypress.
+To disable video we can add flag **video: false** in **cypress.json** file
+
+ 
+**Screenshot** - If test is failed Cypress take screenshot and placed under screenshot folder.
+We can use cy.screenshot() command to take screenshot at any point of test execution.
+
+**Browsers Support** - We can select browser from Test Runner.
+Note : No support for IE and Safari. 
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
